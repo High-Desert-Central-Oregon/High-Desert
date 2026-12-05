@@ -99,6 +99,7 @@ describe("bug-report notification delivery and retention", () => {
     expect(response.status).toBe(200);
     expect(mocks.rpc).toHaveBeenCalledWith("purge_expired_bug_reports");
     expect(mocks.rpc).toHaveBeenCalledWith("purge_member_pipeline_data");
+    expect(mocks.rpc).toHaveBeenCalledWith("expire_verification_documents");
     expect(mocks.send).not.toHaveBeenCalled();
   });
   it("accepts Vercel's cron token and runs cleanup before notification retry", async () => {

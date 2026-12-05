@@ -16,7 +16,7 @@ export type VerificationMethod =
   | "property_record"
   | "postcard_code";
 
-export type VerificationStatus = "pending" | "approved" | "rejected";
+export type VerificationStatus = "pending" | "approved" | "rejected" | "expired";
 
 export type VerificationRow = {
   id: string;
