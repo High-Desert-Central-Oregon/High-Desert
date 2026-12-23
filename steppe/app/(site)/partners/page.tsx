@@ -6,6 +6,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import "./partners.css";
 import { Hero } from "../_components/hero";
+import { DonationLink } from "../_components/donation-link";
 
 export const metadata = {
   title: "Steppe · for partners",
@@ -155,7 +156,7 @@ export default async function PartnersPage() {
                 <span className="tag">{t("donTag")}</span>
               </div>
               <div className="fd">{t("donDesc")}</div>
-              <div className="fw">{t("donWhen")}</div>
+              <div className="fw"><DonationLink className="btn-link" /></div>
             </div>
             <div className="frow f-earned">
               <div className="fn">

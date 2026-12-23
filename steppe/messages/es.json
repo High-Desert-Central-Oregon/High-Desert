@@ -31,6 +31,9 @@
     "attribution": "<b>Steppe</b> es un proyecto cívico con patrocinio fiscal que se prepara para ser una organización sin fines de lucro de beneficio público de Oregón gobernada por sus miembros. Patrocinador fiscal: Ignite Empowerment Foundation. Beta fundadora en desarrollo. <b>hello@steppe.community</b>",
     "sealAlt": "Sello Strata de Steppe, Redmond, Oregón"
   },
+  "donation": {
+    "action": "Dona por PayPal"
+  },
   "landing": {
     "heroTitle": "Un lugar que <em>pertenece</em> a quienes lo habitan.",
     "heroPreview": "Ve la vista previa",
@@ -136,7 +139,6 @@
     "donName": "Donaciones",
     "donTag": "Comunidad",
     "donDesc": "Aportaciones voluntarias por encima de la cuota base, de miembros y simpatizantes locales.",
-    "donWhen": "activo desde el lanzamiento",
     "earnedName": "Ingresos propios",
     "earnedTag": "Servicios",
     "earnedDesc": "Servicios alineados con la misión, como ayudar a otras comunidades a poner en marcha sus propias instancias.",

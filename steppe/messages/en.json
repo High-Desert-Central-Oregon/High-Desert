@@ -29,6 +29,9 @@
     "attribution": "<b>Steppe</b> is a fiscally sponsored civic project building toward a member-governed Oregon public benefit nonprofit. Fiscal sponsor: Ignite Empowerment Foundation. Founding beta in development. <b>hello@steppe.community</b>",
     "sealAlt": "Steppe Strata Seal, Redmond, Oregon"
   },
+  "donation": {
+    "action": "Donate via PayPal"
+  },
   "landing": {
     "heroTitle": "A place that <em>belongs</em> to the people in it.",
     "heroPreview": "See the preview",
@@ -134,7 +137,6 @@
     "donName": "Donations",
     "donTag": "Community",
     "donDesc": "Voluntary contributions above base dues, from members and local supporters.",
-    "donWhen": "live at launch",
     "earnedName": "Earned revenue",
     "earnedTag": "Services",
     "earnedDesc": "Mission-aligned services, like helping other communities stand up their own instances.",
