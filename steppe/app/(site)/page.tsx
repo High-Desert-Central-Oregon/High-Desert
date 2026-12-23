@@ -8,6 +8,7 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import "./broadsheet.css";
 import { ClassicLandscape } from "./_components/classic-landscape";
+import { DonationLink } from "./_components/donation-link";
 
 export const metadata = {
   title: "Steppe · a place that belongs to the people in it",
@@ -33,6 +34,7 @@ export default async function HomePage() {
                 <Link className="btn-link" href="/preview">
                   {t("heroPreview")}
                 </Link>
+                <DonationLink className="btn-link" />
               </span>
             </p>
             <div className="aside">

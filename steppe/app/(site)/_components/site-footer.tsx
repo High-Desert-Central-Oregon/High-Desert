@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import { DonationLink } from "./donation-link";
 
 /**
  * Shared marketing footer (Broadsheet × Plate). Broadsheet restraint: a 3px ink top
- * rule, the structural attribution, the Contact · Privacy · Terms · Partners links, the founder credit
+ * rule, the structural attribution, the Contact · Privacy · Terms · Partners · Donation links, the founder credit
  * linking out to gregtchism.com, and a mono dateline line. Server component; strings
  * come from the active locale.
  */
@@ -37,6 +38,7 @@ export async function SiteFooter() {
             <Link href="/privacy">{t("privacy")}</Link>
             <Link href="/legal/terms">{t("terms")}</Link>
             <Link href="/partners">{t("partners")}</Link>
+            <DonationLink />
           </nav>
           <p className="foot-credit">
             {t("ledBy")}{" "}
