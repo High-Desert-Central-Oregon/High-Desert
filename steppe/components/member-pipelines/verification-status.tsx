@@ -39,7 +39,7 @@ export async function VerificationStatus({
       <h2 className="font-semibold">
         {pc(
           locale,
-          row.status === "approved"
+          row.status === "expired" ? "reviewExpired" : row.status === "approved"
             ? "verified"
             : row.review_state === "needs_information"
               ? "question"

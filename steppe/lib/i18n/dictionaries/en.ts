@@ -761,6 +761,8 @@ export const en = {
     verifiedTitle: "You're a verified resident",
     verifiedBody:
       "Thank you. You have full access to neighborhood events and the community vote.",
+    expiredNote: "Your document review expired. You can submit a new request below.",
+    reviewPeriod: "Reviewers have 14 days to check your document. After that, access ends and the file is queued for deletion.",
     rejectedNote:
       "Your last submission wasn't approved. You can try again below with a different document or the mailed-code option.",
     methods: {

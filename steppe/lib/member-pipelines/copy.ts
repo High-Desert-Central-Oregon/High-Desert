@@ -12,6 +12,7 @@ const messages = {
     "No se pudo reintentar el envío. Actualiza e inténtalo de nuevo.",
   ],
   deliveryStopped: ["Delivery needs attention", "El envío necesita atención"],
+  reviewExpired: ["Review period ended", "Terminó el plazo de revisión"],
   cancel: ["Cancel", "Cancelar"],
   confirmDecision: ["Confirm decision", "Confirmar decisión"],
   readyForReview: ["Ready for review", "Lista para revisar"],

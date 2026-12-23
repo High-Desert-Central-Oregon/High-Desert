@@ -73,6 +73,9 @@ async function VerifyContent() {
     );
   }
 
+  const db = await createClient();
+  const { data: documentsEnabled } = await db.rpc("verification_documents_enabled");
+
   // Not verified and nothing pending: show the form (with a note if the last
   // attempt was rejected).
   return (
@@ -104,7 +107,8 @@ async function VerifyContent() {
         <VerificationStatus locale={locale} />
       )}
 
-      <VerifyForm dict={dict} uid={user.id} />
+      {latest?.status === "expired" && <p role="status">{dict.verify.expiredNote}</p>}
+      <VerifyForm dict={dict} uid={user.id} documentsEnabled={documentsEnabled === true} />
     </div>
   );
 }

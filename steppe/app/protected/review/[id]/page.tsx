@@ -71,7 +71,7 @@ async function Case({ params }: { params: Promise<{ id: string }> }) {
         />
       ) : (
         <p>
-          {pc(locale, row.status === "approved" ? "verified" : "reject")}
+          {pc(locale, row.status === "expired" ? "reviewExpired" : row.status === "approved" ? "verified" : "reject")}
           {row.decision_message ? `: ${row.decision_message}` : ""}
         </p>
       )}

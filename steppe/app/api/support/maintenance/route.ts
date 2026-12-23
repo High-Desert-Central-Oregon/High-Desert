@@ -55,6 +55,10 @@ export async function GET(request: Request) {
       async () =>
         !(await createAdminClient().rpc("refresh_public_pledge_counts")).error,
     );
+    await run(
+      async () =>
+        !(await createAdminClient().rpc("expire_verification_documents")).error,
+    );
     await run(cleanupOrphanEvidence);
     if (bugReportsEnabled())
       await run(async () => {

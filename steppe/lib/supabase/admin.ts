@@ -44,6 +44,10 @@ import { createClient } from "@supabase/supabase-js";
  *      evidence, SOFT-delete the Auth identity and acknowledge the durable job.
  *      Authorization and target selection use the caller's session first.
  *
+ *   9. issuing a 60-second review link for the path authorized by the moderator's
+ *      verification_evidence_for_review() call (0054). The Storage SELECT policy
+ *      prevents members and moderators from choosing a longer token lifetime.
+ *
  * Never import this into client code, and never expose the secret key
  * (`SUPABASE_SERVICE_ROLE_KEY` is server-only — not `NEXT_PUBLIC_*`).
  */

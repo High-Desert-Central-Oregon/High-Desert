@@ -72,6 +72,11 @@ create function extensions.gen_random_bytes(integer) returns bytea language sql 
     if (/^\d+_.*\.sql$/.test(name) && Number(name.split("_")[0]) > 15)
       await db.query(fs.readFileSync(root + "migrations/" + name, "utf8"));
   }
+  const gate = await db.query("select public.verification_documents_enabled() as enabled");
+  if (gate.rows[0].enabled !== false)
+    throw new Error("Document intake must start closed after migration 0054");
+  // Exercise the opted-in document flow in this disposable database.
+  await db.query("update steppe_security_private.document_intake set enabled = true");
   console.log("Local security-remediation fixture ready");
 } finally {
   await db.end();
