@@ -1,15 +1,14 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { localTestApiUrl } from "./helpers/disposable-db-url";
 
 // RLS smoke test — proves the database refuses what the invariants forbid, from an
 // ANONYMOUS client (the anon/publishable key, RLS-gated). It only attempts
-// operations that must be denied and asserts the denial, so it is safe to run
-// against local OR prod: a denied write creates nothing, a denied read leaks
-// nothing. If it ever passes an op that should fail, the test fails — which is the
-// point. Requires NEXT_PUBLIC_SUPABASE_URL + NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-// (loaded from .env.local by tests/setup.ts); skips cleanly when they're absent.
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const anonKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+// operations that must be denied. A broken policy can allow those writes, so
+// NEVER target production, even for a negative test. Application credentials
+// loaded from .env.local do not opt into this test.
+const url = localTestApiUrl(process.env.RLS_TEST_SUPABASE_URL);
+const anonKey = process.env.RLS_TEST_PUBLISHABLE_KEY;
 const enabled = Boolean(url && anonKey);
 
 describe.skipIf(!enabled)("RLS smoke — deny-by-default (anonymous client)", () => {

@@ -1,3 +1,4 @@
+import { localTestApiUrl } from "./helpers/disposable-db-url";
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import {
   createClient as createSupaClient,
@@ -18,8 +19,8 @@ import {
 // It is hard-gated to a localhost/127.0.0.1 URL and skips otherwise (incl. CI,
 // which has no .env.local). It uses the seeded dry-run users and restores the
 // one row it changes.
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const anonKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+const url = localTestApiUrl(process.env.RLS_TEST_SUPABASE_URL);
+const anonKey = process.env.RLS_TEST_PUBLISHABLE_KEY;
 const isLocal = !!url && /^https?:\/\/(127\.0\.0\.1|localhost)(:|\/|$)/.test(url);
 const enabled = Boolean(url && anonKey && isLocal);
 
