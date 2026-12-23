@@ -19,8 +19,8 @@ bounded regression evidence, not a formal proof or a production acceptance test.
   revisable, closed ballots remain immutable, and results remain embargoed.
   Existing own-ballot export is a separate authorized path, not public disclosure.
 - Test reachability is not authorization. Database integration requires an
-  explicitly named disposable loopback database. The anonymous HTTP smoke suite
-  requires separate test credentials and must not use application environment
+  explicitly named disposable loopback database. The Supabase HTTP suites
+  require separate test credentials and must not use application environment
   credentials: a broken denial test could write data.
 
 ## Local execution
@@ -46,14 +46,33 @@ For the existing real PostgREST messaging test, configure a local PostgREST serv
 on `http://127.0.0.1:55440`, its synthetic signing key documented in
 `tests/security-message-postgrest.test.ts`, and a non-inheriting authenticator
 with only the fixture roles; set `SECURITY_POSTGREST_URL` to that address.
-Never use production signing keys. For the separate anonymous Supabase HTTP
-suite, set `RLS_TEST_SUPABASE_URL` and `RLS_TEST_PUBLISHABLE_KEY` for an authorized
-disposable local Supabase stack. Application `NEXT_PUBLIC_*` variables do not
-enable that suite.
+Never use production signing keys.
+
+### Auth and anonymous API checks
+
+The five HTTP suites require `RLS_TEST_SUPABASE_URL` (a loopback HTTP URL with
+an explicit port) and `RLS_TEST_PUBLISHABLE_KEY` from a disposable local stack.
+Application `NEXT_PUBLIC_*` credentials do not enable these tests.
+
+For the four profile checks, use a fresh local Supabase database with Steppe's
+schema and migrations, working password sign-in, PostgREST and the synthetic
+accounts from `seed/dry-run-accounts.sql`. The standalone SQL fixture above
+provides stub Auth tables and cannot issue sessions. Never load the seed into
+a shared or hosted database.
+
+From `steppe/` with both test variables set, run
+
+```sh
+npm test -- --no-file-parallelism tests/set-field-visibility.test.ts tests/set-neighborhood.test.ts
+```
+
+Expect four passes. Each action must report a denied cross-profile update as
+`not-persisted` and read back a successful owner update. The tests restore the
+original profile fields and sign out.
 
 Inspect skipped tests explicitly. Default tests intentionally skip integrations
 without their opt-ins. An absent integration environment is not a passing test.
-Shutdown only the cluster/containers created for this run, preserving logs.
+Shut down only the cluster/containers created for this run, preserving logs.
 
 ## Limits
 
