@@ -1,3 +1,4 @@
+import { localTestApiUrl } from "./helpers/disposable-db-url";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
@@ -56,6 +57,7 @@ const dbUp = await dbReachable();
 /** A connection whose LOGIN role is the auth service — the only way to make the
  *  gate fire. Local stack only; absent in CI, where the suite skips. */
 function authAdminClient(): pg.Client {
+  if (!DB_URL) throw new Error("Explicit disposable test database required");
   const url = new URL(DB_URL);
   url.username = "supabase_auth_admin";
   return new pg.Client({ connectionString: url.toString() });
@@ -787,8 +789,8 @@ describe.skipIf(!dbUp || !authAdminUp)(
 // ---------------------------------------------------------------------------
 // anon through PostgREST — the layer where G-INV-4's consequence is visible
 // ---------------------------------------------------------------------------
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const anonKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+const url = localTestApiUrl(process.env.RLS_TEST_SUPABASE_URL);
+const anonKey = process.env.RLS_TEST_PUBLISHABLE_KEY;
 
 describe.skipIf(!(url && anonKey))(
   "0027 invite tables via the anon API",
