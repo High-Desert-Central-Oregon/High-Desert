@@ -1,4 +1,5 @@
 import pg from "pg";
+import { disposableDbUrl } from "./disposable-db-url";
 
 const { Client } = pg;
 
@@ -9,8 +10,7 @@ const { Client } = pg;
 // tests/walkthrough-positive.test.ts (positive paths). Everything runs in rolled-back
 // transactions and builds its own fixtures, so no seed is required and nothing persists.
 
-export const DB_URL =
-  process.env.SUPABASE_DB_URL ?? "postgresql://postgres:postgres@127.0.0.1:54322/postgres";
+export const DB_URL = disposableDbUrl(process.env.SUPABASE_DB_URL);
 
 // A sub with no profile row — is_moderator()/is_verified() are false for it.
 export const RANDO = "99999999-9999-9999-9999-999999999999";
@@ -20,6 +20,7 @@ const CLAIMS =
 
 /** True iff a Postgres is reachable at DB_URL (used to skip cleanly in CI / no-DB). */
 export async function dbReachable(): Promise<boolean> {
+  if (!DB_URL) return false;
   const c = new Client({ connectionString: DB_URL, connectionTimeoutMillis: 1500 });
   try {
     await c.connect();
@@ -38,6 +39,7 @@ export async function dbReachable(): Promise<boolean> {
 
 /** A fresh (unconnected) owner client. Connect it in beforeAll, end it in afterAll. */
 export function makeClient(): pg.Client {
+  if (!DB_URL) throw new Error("SUPABASE_DB_URL must explicitly name the disposable test database");
   return new Client({ connectionString: DB_URL });
 }
 

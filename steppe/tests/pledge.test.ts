@@ -1,3 +1,4 @@
+import { localTestApiUrl } from "./helpers/disposable-db-url";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import pg from "pg";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
@@ -475,10 +476,10 @@ describe.skipIf(!dbUp)(
 // ---------------------------------------------------------------------------
 // The embed syntax below exists only at this layer, and it is precisely the
 // shape someone probing the API would try first. Only attempts operations that
-// must be denied, plus one positive control — so it is safe against local or
-// prod, and cannot pass vacuously because everything is broken.
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const anonKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+// must be denied, plus one positive control. Only a disposable local API is
+// permitted: a broken policy could allow a write.
+const url = localTestApiUrl(process.env.RLS_TEST_SUPABASE_URL);
+const anonKey = process.env.RLS_TEST_PUBLISHABLE_KEY;
 
 describe.skipIf(!(url && anonKey))("pledges — anon PostgREST client", () => {
   let supa: SupabaseClient;
