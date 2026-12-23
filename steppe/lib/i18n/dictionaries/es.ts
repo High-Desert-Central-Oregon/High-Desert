@@ -773,6 +773,8 @@ export const es: Dictionary = {
     verifiedTitle: "Eres residente verificado",
     verifiedBody:
       "Gracias. Tienes acceso completo a los eventos del vecindario y a la votación comunitaria.",
+    expiredNote: "Venció el plazo para revisar tu documento. Puedes enviar una nueva solicitud abajo.",
+    reviewPeriod: "El equipo tiene 14 días para revisar tu documento. Después se cierra el acceso y el archivo queda en la cola de eliminación.",
     rejectedNote:
       "Tu último envío no fue aprobado. Puedes intentarlo de nuevo abajo con otro documento o con la opción del código por correo.",
     methods: {

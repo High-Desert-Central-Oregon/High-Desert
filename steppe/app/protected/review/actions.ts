@@ -13,7 +13,7 @@ export type SignedUrlResult = { url: string } | { error: string };
  * Mint a short-lived signed URL so a moderator can view a piece of verification
  * evidence from the PRIVATE bucket. Generated on demand (not baked into the page)
  * so the link is always fresh and expires in seconds. Authority is checked twice:
- * here, and again by the storage "moderators only" read policy.
+ * here, and in the database against the current case and its review deadline.
  */
 export async function createEvidenceSignedUrl(
   verificationId: string,
@@ -21,16 +21,14 @@ export async function createEvidenceSignedUrl(
   const supabase = await createClient();
   if (!(await isModerator())) return { error: "forbidden" };
 
-  const { data: row } = await supabase
-    .from("verifications")
-    .select("evidence_path")
-    .eq("id", verificationId)
-    .maybeSingle<{ evidence_path: string | null }>();
+  const { data: path, error: lookupError } = await supabase.rpc(
+    "verification_evidence_for_review",
+    { p_id: verificationId },
+  );
+  if (lookupError || typeof path !== "string" || !path)
+    return { error: "no-evidence" };
 
-  const path = row?.evidence_path;
-  if (!path) return { error: "no-evidence" };
-
-  const { data, error } = await supabase.storage
+  const { data, error } = await createAdminClient().storage
     .from(EVIDENCE_BUCKET)
     .createSignedUrl(path, 60); // 60 seconds is plenty to open it
   if (error || !data?.signedUrl) return { error: "sign-failed" };

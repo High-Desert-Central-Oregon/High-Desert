@@ -13,6 +13,7 @@ import {
 } from "./actions";
 import {
   ALL_METHODS,
+  POSTCARD_METHOD,
   ALLOWED_EVIDENCE_TYPES,
   EVIDENCE_BUCKET,
   MAX_EVIDENCE_BYTES,
@@ -33,7 +34,13 @@ import type { Dictionary } from "@/lib/i18n";
  * `uid` is passed only to name the upload path; the storage policy — not this
  * value — is what actually restricts where a member can write.
  */
-export function VerifyForm({ dict, uid }: { dict: Dictionary; uid: string }) {
+export function VerifyForm({
+  dict, uid, documentsEnabled,
+}: {
+  dict: Dictionary;
+  uid: string;
+  documentsEnabled: boolean;
+}) {
   const router = useRouter();
   const [method, setMethod] = useState<VerificationMethod | null>(null);
   const [file, setFile] = useState<File | null>(null);
@@ -116,7 +123,7 @@ export function VerifyForm({ dict, uid }: { dict: Dictionary; uid: string }) {
           {dict.verify.methodLegend}
         </legend>
 
-        {ALL_METHODS.map((m) => (
+        {(documentsEnabled ? ALL_METHODS : [POSTCARD_METHOD]).map((m) => (
           <ChoiceCard
             key={m}
             id={`method-${m}`}
@@ -131,6 +138,7 @@ export function VerifyForm({ dict, uid }: { dict: Dictionary; uid: string }) {
         ))}
       </fieldset>
 
+      {needsFile && <p>{dict.verify.reviewPeriod}</p>}
       {needsFile && (
         <div className="flex flex-col gap-2">
           <label htmlFor="evidence" className="text-sm font-medium">
